@@ -2,34 +2,33 @@
 
 بازی تعاملی پیش‌بینی نمودارهای کندل‌استیک واقعی بازارهای مالی (PAXG/USDT) با ظاهر ترمینال معاملاتی، موسیقی ژاپنی داستان هُما و جدول رده‌بندی زنده.
 
-## انتشار سریع روی GitHub Pages
+## انتشار روی GitHub Pages (رفع صفحه سفید)
 
-این پروژه به‌صورت کامل برای **GitHub Pages** آماده شده است (مسیرهای نسبی در `vite.config.ts` و ورک‌فلو خودکار `.github/workflows/deploy.yml`).
+اگر بعد از پوش کردن روی گیت‌هاب صفحه سفید می‌بینید، علت این است که GitHub Pages روی **شاخه `main` و پوشه `/ (root)`** تنظیم شده (که فایل خام `index.html` سورس را نمایش می‌دهد و مرورگر نمی‌تواند فایل‌های TypeScript را مستقیم اجرا کند).
 
-1. یک ریپازیتوری جدید در GitHub بسازید و فایل‌های پروژه را داخل آن پوش (Push) کنید (روی شاخه `main` یا `master`):
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/<USERNAME>/<REPO_NAME>.git
-   git push -u origin main
-   ```
-2. در صفحه ریپازیتوری در GitHub به مسیر **Settings → Pages** بروید.
-3. در بخش **Build and deployment** گزینه **Source** را روی **GitHub Actions** قرار دهید.
-4. پس از حدود ۱ دقیقه، سایت شما به‌صورت خودکار بیلد و روی آدرس زیر منتشر می‌شود:
+برای بالا آمدن صحیح سایت، یکی از دو روش زیر را در **Settings → Pages** انتخاب کنید:
+
+### روش ۱: سریع‌ترین روش (بدون نیاز به GitHub Actions)
+خروجی بیلدشده سایت به‌صورت آماده داخل پوشه **`/docs`** قرار گرفته است:
+1. به **Settings → Pages** در ریپازیتوری بروید.
+2. در بخش **Build and deployment** گزینه **Source** را روی **Deploy from a branch** بگذارید.
+3. شاخه را روی **`main`** و پوشه را روی **`/docs`** بگذارید و **Save** بزنید.
+
+### روش ۲: انتشار خودکار با GitHub Actions
+1. به **Settings → Pages** بروید.
+2. گزینه **Source** را روی **GitHub Actions** قرار دهید.
+3. در تب **Actions** ورک‌فلو `Deploy to GitHub Pages` به‌صورت خودکار اجرا شده و سایت را روی آدرس زیر منتشر می‌کند:
    `https://<USERNAME>.github.io/<REPO_NAME>/`
 
 ## اجرای محلی (Local)
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run dev
 ```
 
-برای گرفتن خروجی نهایی (Production Build):
+برای بیلد مجدد (`dist/` و `docs/`):
 
 ```bash
 npm run build
-npm run preview
 ```
