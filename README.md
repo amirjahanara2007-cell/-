@@ -1,11 +1,35 @@
-<div align="center">
+# چارت مستر | انجمن علمی بازارهای مالی و سرمایه‌گذاری
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+بازی تعاملی پیش‌بینی نمودارهای کندل‌استیک واقعی بازارهای مالی (PAXG/USDT) با ظاهر ترمینال معاملاتی، موسیقی ژاپنی داستان هُما و جدول رده‌بندی زنده.
 
-  <h1>Built with AI Studio</h2>
+## انتشار سریع روی GitHub Pages
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+این پروژه به‌صورت کامل برای **GitHub Pages** آماده شده است (مسیرهای نسبی در `vite.config.ts` و ورک‌فلو خودکار `.github/workflows/deploy.yml`).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. یک ریپازیتوری جدید در GitHub بسازید و فایل‌های پروژه را داخل آن پوش (Push) کنید (روی شاخه `main` یا `master`):
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/<USERNAME>/<REPO_NAME>.git
+   git push -u origin main
+   ```
+2. در صفحه ریپازیتوری در GitHub به مسیر **Settings → Pages** بروید.
+3. در بخش **Build and deployment** گزینه **Source** را روی **GitHub Actions** قرار دهید.
+4. پس از حدود ۱ دقیقه، سایت شما به‌صورت خودکار بیلد و روی آدرس زیر منتشر می‌شود:
+   `https://<USERNAME>.github.io/<REPO_NAME>/`
 
-</div>
+## اجرای محلی (Local)
+
+```bash
+npm install
+npm run dev
+```
+
+برای گرفتن خروجی نهایی (Production Build):
+
+```bash
+npm run build
+npm run preview
+```
